@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una carta para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:8px;overflow-x:hidden;
+  font-family:Lora,Georgia,serif;color:#3b2418;
+  background:radial-gradient(circle at 50% 20%,#1d4a63,#08182b 75%)}
+.nieve{position:fixed;top:-20px;color:#fff;pointer-events:none;z-index:5;animation:caer linear forwards}
+@keyframes caer{to{transform:translate(40px,110vh) rotate(360deg)}}
+
+.escena{text-align:center;transition:opacity .6s,transform .6s}
+h1{font-family:'Dancing Script',cursive;color:#ffe3a3;font-size:2.2rem;margin-bottom:90px}
+.sobre{position:relative;width:min(340px,88vw);height:220px;margin:auto;border:0;background:#8e1622;cursor:pointer;
+  border-radius:6px;box-shadow:0 25px 45px #0008;perspective:800px;animation:flotar 3s ease-in-out infinite}
+@keyframes flotar{50%{translate:0 -10px}}
+.sobre span{position:absolute;display:block}
+.hoja{left:8%;right:8%;top:12px;height:190px;background:#fff8e7;border-radius:4px;transition:transform .8s .6s;z-index:1}
+.frente{inset:0;z-index:2;background:#b81f2d;border-radius:6px;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.solapa{left:0;top:0;width:100%;height:60%;z-index:3;background:#d32b39;clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:transform .6s,z-index 0s .3s}
+.sello{left:calc(50% - 32px);top:100px;width:64px;height:64px;border-radius:50%;z-index:4;font-size:2rem;line-height:64px;
+  background:radial-gradient(circle at 35% 35%,#ffe08a,#b98a1e);box-shadow:0 3px 8px #0007;transition:.4s}
+.abierto .solapa{transform:rotateX(180deg);z-index:0}
+.abierto .sello{opacity:0;transform:scale(1.8)}
+.abierto .hoja{transform:translateY(-110px)}
+.pista{color:#dbeafe;margin-top:30px}
+
+.carta{display:none;width:min(520px,100%);background:#fff8e7;padding:14px;border-radius:8px;text-align:center;
+  box-shadow:0 25px 60px #0009;animation:entrar .9s ease both}
+@keyframes entrar{from{opacity:0;transform:translateY(80px) scale(.8)}}
+.marco{border:3px double #b81f2d;outline:2px solid #1f6b45;outline-offset:4px;padding:28px 20px}
+h2{font-family:'Dancing Script',cursive;color:#b81f2d;font-size:2.4rem}
+.cerrar{margin-top:8px;border:0;border-radius:30px;padding:10px 24px;background:#1f6b45;color:#fff;font:inherit;cursor:pointer}
+.carta{width:min(640px,100%);padding:8px}
+.marco{padding:8px;outline-offset:2px}
+.foto{display:block;width:100%;height:auto;cursor:default}
+.cerrar{margin:8px 0 4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="escena" id="escena">
+  <h1>Tienes una carta, mi amor</h1>
+  <button class="sobre" id="sobre" aria-label="Abrir el sobre">
+    <span class="hoja"></span><span class="frente"></span><span class="solapa"></span><span class="sello">❤️</span>
+  </button>
+  <p class="pista">Toca el sobre para abrirlo</p>
+</main>
+
+<article class="carta" id="carta">
+  <div class="marco">
+    <img class="foto" id="foto" src="foto.png" alt="¡Feliz Navidad, amor! Dos boletos para Siddhartha en Tuxtla Gutiérrez el 19 de noviembre. Te amo, tu niño.">
+    <button class="cerrar" id="cerrar">Guardar la carta</button>
+  </div>
+</article>
+
+<script>
+const $ = id => document.getElementById(id);
+const escena = $('escena'), sobre = $('sobre'), carta = $('carta');
+
+function copo(icono = '❄') {
+  const c = document.createElement('span');
+  c.className = 'nieve';
+  c.textContent = icono;
+  c.style.left = Math.random() * 100 + 'vw';
+  c.style.fontSize = 10 + Math.random() * 18 + 'px';
+  c.style.animationDuration = 4 + Math.random() * 6 + 's';
+  c.onanimationend = () => c.remove();
+  document.body.appendChild(c);
+}
+setInterval(copo, 220);
+
+sobre.onclick = () => {
+  sobre.disabled = true;
+  sobre.classList.add('abierto');
+  setTimeout(() => escena.style.opacity = 0, 1600);
+  setTimeout(() => {
+    escena.style.display = 'none';
+    carta.style.display = 'block';
+    for (let i = 0; i < 30; i++) setTimeout(() => copo(['❤️','✨','🎁'][i % 3]), i * 80);
+  }, 2200);
+};
+
+$('cerrar').onclick = () => {
+  carta.style.display = 'none';
+  escena.style.display = 'block';
+  escena.style.opacity = 1;
+  sobre.classList.remove('abierto');
+  sobre.disabled = false;
+};
+</script>
+</body>
+</html>
